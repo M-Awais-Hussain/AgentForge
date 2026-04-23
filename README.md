@@ -8,21 +8,7 @@ AgentForge is a state-of-the-art developer platform designed to automate code an
 
 AgentForge follows a modern decoupled architecture where a React-based frontend communicates with a high-performance FastAPI backend using Server-Sent Events (SSE) for real-time workflow visualization.
 
-```mermaid
-graph TD
-    User([User]) -->|Interacts| UI[React Frontend]
-    UI -->|SSE Stream Request| API[FastAPI Orchestrator]
-    API -->|Invoke| LG[LangGraph Workflow]
-    
-    subgraph "Intelligent Core"
-    LG -->|Multi-Agent Logic| Nodes{Agent Ensemble}
-    Nodes -->|LLM Reasoning| Groq[Groq / Llama 3 API]
-    Nodes -->|Static Analysis| Lizard[Lizard AST Analyzer]
-    end
-    
-    LG -->|Status Events| Emitter[Event Emitter]
-    Emitter -->|Streaming Updates| UI
-```
+![System Architecture](architecture.png)
 
 ---
 
@@ -30,24 +16,7 @@ graph TD
 
 The heart of AgentForge is its **LangGraph** workflow, which orchestrates specialized AI agents to process code in a structured pipeline.
 
-```mermaid
-flowchart LR
-    Input([Input Code]) --> Analysis[Analysis Agent]
-    Analysis --> Intent[Intent Agent]
-    Intent --> Refactor[Refactoring Agent]
-    Refactor --> Validation{Validation Agent}
-    
-    Validation -- "Logic Mismatch (Retry)" --> Refactor
-    Validation -- "Passed / Max Retries" --> Diff[Diff Generator]
-    
-    Diff --> Output([Final Result])
-
-    style Analysis fill:#1e293b,stroke:#38bdf8,stroke-width:2px
-    style Intent fill:#1e293b,stroke:#38bdf8,stroke-width:2px
-    style Refactor fill:#1e293b,stroke:#38bdf8,stroke-width:2px
-    style Validation fill:#1e293b,stroke:#f472b6,stroke-width:2px
-    style Diff fill:#1e293b,stroke:#38bdf8,stroke-width:2px
-```
+![Agent Ensemble Workflow](workflow.png)
 
 ### Agent Roles:
 1.  **Analysis Agent**: Uses AST (Abstract Syntax Tree) analysis via `lizard` to compute NLOC, cyclomatic complexity, and AI-powered security scoring.
